@@ -192,27 +192,27 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-50">
       <div className="mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-8 sm:px-6 lg:px-8">
-        <header className="mb-8 flex items-center justify-between gap-4">
+        <header className="mb-9 flex items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            <h1 className="text-3xl font-semibold tracking-tight sm:text-3xl">
               주식 수익률 계산기
             </h1>
-            <p className="mt-1 text-sm text-neutral-400">
+            <p className="mt-2 text-base text-neutral-400 sm:text-sm">
               분할 매수·매도와 세금/수수료를 모두 반영한 정확한 손익 계산
             </p>
           </div>
           <button
             type="button"
             onClick={resetAll}
-            className="inline-flex items-center rounded-full border border-neutral-700 px-4 py-2 text-xs font-medium text-neutral-200 shadow-sm transition-colors hover:bg-neutral-800"
+            className="inline-flex items-center rounded-full border border-neutral-700 px-4 py-2 text-sm font-medium text-neutral-200 shadow-sm transition-colors hover:bg-neutral-800 sm:text-xs"
           >
             Reset
           </button>
         </header>
 
         {/* 탭 + 설정 버튼 */}
-        <div className="mb-6 flex items-center justify-between gap-3">
-          <div className="flex flex-1 gap-2 rounded-full bg-neutral-900/80 p-1 text-sm">
+        <div className="mb-7 flex items-center justify-between gap-3">
+          <div className="flex flex-1 gap-2 rounded-full bg-neutral-900/80 p-1.5 text-base sm:text-sm">
             <button
               type="button"
               onClick={() => setActiveTab("profit")}
@@ -239,38 +239,38 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setSettingsOpen(true)}
-            className="inline-flex items-center gap-1 rounded-full border border-neutral-700 bg-neutral-950 px-3 py-1.5 text-xs font-medium text-neutral-200 shadow-sm transition hover:bg-neutral-900"
+            className="inline-flex items-center gap-1 rounded-full border border-neutral-700 bg-neutral-950 px-3.5 py-2 text-sm font-medium text-neutral-200 shadow-sm transition hover:bg-neutral-900 sm:text-xs"
           >
             ⚙️ 설정
           </button>
         </div>
 
         {/* 카드 레이아웃 */}
-        <main className="flex flex-1 flex-col gap-6 pb-4">
+        <main className="flex flex-1 flex-col gap-7 pb-6">
           {activeTab === "profit" ? (
             <>
               {/* 매수/매도 입력 카드 */}
-              <section className="rounded-2xl border border-neutral-800 bg-neutral-950/70 p-5 shadow-sm">
-                <h2 className="mb-4 text-sm font-semibold text-neutral-200">
+              <section className="rounded-2xl border border-neutral-800 bg-neutral-950/70 p-6 shadow-sm sm:p-5">
+                <h2 className="mb-5 text-base font-semibold text-neutral-200 sm:text-sm">
                   매수 / 매도 입력
                 </h2>
 
-                <div className="grid gap-6 md:grid-cols-2">
+                <div className="grid gap-7 md:grid-cols-2">
                   {/* 매수 */}
-                  <div className="rounded-xl border border-neutral-800/80 bg-neutral-900/60 p-4">
+                  <div className="rounded-xl border border-neutral-800/80 bg-neutral-900/60 p-5 sm:p-4">
                     <div className="mb-2 flex items-center justify-between">
-                      <h3 className="text-xs font-semibold text-neutral-200">
+                      <h3 className="text-sm font-semibold text-neutral-200 sm:text-xs">
                         분할 매수
                       </h3>
                       <button
                         type="button"
                         onClick={() => addRow("buy")}
-                        className="text-[11px] font-medium text-neutral-300 hover:text-white"
+                        className="text-xs font-medium text-neutral-300 hover:text-white sm:text-[11px]"
                       >
                         + 행 추가
                       </button>
                     </div>
-                    <div className="space-y-2">
+                    <div className="space-y-3">
                       {buyRows.map((row, idx) => {
                         const price = parseNumber(row.price);
                         const qty = parseNumber(row.qty);
@@ -278,15 +278,15 @@ export default function Home() {
                         return (
                           <div
                             key={`buy-${idx}`}
-                            className="flex items-end gap-2 rounded-lg bg-neutral-950/40 p-2"
+                            className="flex items-end gap-2.5 rounded-lg bg-neutral-950/40 p-3 sm:p-2"
                           >
                             <div className="flex-1">
-                              <label className="mb-1 block text-[11px] text-neutral-400">
+                              <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
                                 매수 단가
                               </label>
                               <input
                                 inputMode="decimal"
-                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-2 py-1.5 text-sm text-neutral-50 outline-none ring-0 transition focus:border-neutral-500"
+                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
                                 placeholder="0"
                                 value={row.price}
                                 onChange={(e) =>
@@ -300,12 +300,12 @@ export default function Home() {
                               />
                             </div>
                             <div className="flex-1">
-                              <label className="mb-1 block text-[11px] text-neutral-400">
+                              <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
                                 수량
                               </label>
                               <input
                                 inputMode="decimal"
-                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-2 py-1.5 text-sm text-neutral-50 outline-none ring-0 transition focus:border-neutral-500"
+                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
                                 placeholder="0"
                                 value={row.qty}
                                 onChange={(e) =>
@@ -318,13 +318,13 @@ export default function Home() {
                                 }
                               />
                             </div>
-                            <div className="w-24 text-right text-[11px] text-neutral-500">
+                            <div className="w-24 text-right text-xs text-neutral-500 sm:text-[11px]">
                               {sum > 0 ? formatNumber(sum) : ""}
                             </div>
                             <button
                               type="button"
                               onClick={() => removeRow("buy", idx)}
-                              className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded-full border border-neutral-800 text-xs text-neutral-400 hover:border-neutral-600 hover:text-neutral-100"
+                              className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 text-sm text-neutral-400 hover:border-neutral-600 hover:text-neutral-100 sm:h-7 sm:w-7 sm:text-xs"
                             >
                               ×
                             </button>
@@ -332,7 +332,7 @@ export default function Home() {
                         );
                       })}
                     </div>
-                    <div className="mt-3 space-y-1 text-[11px] text-neutral-400">
+                    <div className="mt-4 space-y-1 text-xs text-neutral-400 sm:text-[11px]">
                       <div className="flex justify-between">
                         <span>총 매수 체결액</span>
                         <span className="font-medium text-neutral-100">
@@ -349,20 +349,20 @@ export default function Home() {
                   </div>
 
                   {/* 매도 */}
-                  <div className="rounded-xl border border-neutral-800/80 bg-neutral-900/60 p-4">
+                  <div className="rounded-xl border border-neutral-800/80 bg-neutral-900/60 p-5 sm:p-4">
                     <div className="mb-2 flex items-center justify-between">
-                      <h3 className="text-xs font-semibold text-neutral-200">
+                      <h3 className="text-sm font-semibold text-neutral-200 sm:text-xs">
                         분할 매도
                       </h3>
                       <button
                         type="button"
                         onClick={() => addRow("sell")}
-                        className="text-[11px] font-medium text-neutral-300 hover:text-white"
+                        className="text-xs font-medium text-neutral-300 hover:text-white sm:text-[11px]"
                       >
                         + 행 추가
                       </button>
                     </div>
-                    <div className="space-y-2">
+                    <div className="space-y-3">
                       {sellRows.map((row, idx) => {
                         const price = parseNumber(row.price);
                         const qty = parseNumber(row.qty);
@@ -370,15 +370,15 @@ export default function Home() {
                         return (
                           <div
                             key={`sell-${idx}`}
-                            className="flex items-end gap-2 rounded-lg bg-neutral-950/40 p-2"
+                            className="flex items-end gap-2.5 rounded-lg bg-neutral-950/40 p-3 sm:p-2"
                           >
                             <div className="flex-1">
-                              <label className="mb-1 block text-[11px] text-neutral-400">
+                              <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
                                 매도 단가
                               </label>
                               <input
                                 inputMode="decimal"
-                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-2 py-1.5 text-sm text-neutral-50 outline-none ring-0 transition focus:border-neutral-500"
+                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
                                 placeholder="0"
                                 value={row.price}
                                 onChange={(e) =>
@@ -392,12 +392,12 @@ export default function Home() {
                               />
                             </div>
                             <div className="flex-1">
-                              <label className="mb-1 block text-[11px] text-neutral-400">
+                              <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
                                 수량
                               </label>
                               <input
                                 inputMode="decimal"
-                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-2 py-1.5 text-sm text-neutral-50 outline-none ring-0 transition focus:border-neutral-500"
+                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
                                 placeholder="0"
                                 value={row.qty}
                                 onChange={(e) =>
@@ -410,13 +410,13 @@ export default function Home() {
                                 }
                               />
                             </div>
-                            <div className="w-24 text-right text-[11px] text-neutral-500">
+                            <div className="w-24 text-right text-xs text-neutral-500 sm:text-[11px]">
                               {sum > 0 ? formatNumber(sum) : ""}
                             </div>
                             <button
                               type="button"
                               onClick={() => removeRow("sell", idx)}
-                              className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded-full border border-neutral-800 text-xs text-neutral-400 hover:border-neutral-600 hover:text-neutral-100"
+                              className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 text-sm text-neutral-400 hover:border-neutral-600 hover:text-neutral-100 sm:h-7 sm:w-7 sm:text-xs"
                             >
                               ×
                             </button>
@@ -424,7 +424,7 @@ export default function Home() {
                         );
                       })}
                     </div>
-                    <div className="mt-3 space-y-1 text-[11px] text-neutral-400">
+                    <div className="mt-4 space-y-1 text-xs text-neutral-400 sm:text-[11px]">
                       <div className="flex justify-between">
                         <span>총 매도 체결액</span>
                         <span className="font-medium text-neutral-100">
@@ -444,17 +444,17 @@ export default function Home() {
 
               {/* 결과 카드 */}
               <section className="grid gap-4 md:grid-cols-3">
-                <div className="rounded-2xl border border-neutral-800 bg-neutral-950/70 p-4 text-sm shadow-sm">
-                  <h3 className="mb-2 text-xs font-semibold text-neutral-300">
+                <div className="rounded-2xl border border-neutral-800 bg-neutral-900/80 p-5 text-base shadow-md sm:bg-neutral-950/70 sm:p-4 sm:text-sm">
+                  <h3 className="mb-2 text-sm font-semibold text-neutral-300 sm:text-xs">
                     총 매매 비용
                   </h3>
-                  <p className="text-2xl font-semibold">
+                  <p className="text-3xl font-black sm:text-2xl">
                     {formatNumber(totalFees)}{" "}
                     <span className="text-sm font-normal text-neutral-400">
                       원
                     </span>
                   </p>
-                  <div className="mt-3 space-y-1 text-[11px] text-neutral-400">
+                  <div className="mt-3 space-y-1 text-xs text-neutral-400 sm:text-[11px]">
                     <div className="flex justify-between">
                       <span>
                         매수 수수료 (
@@ -491,11 +491,11 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-neutral-800 bg-neutral-950/70 p-4 text-sm shadow-sm">
-                  <h3 className="mb-2 text-xs font-semibold text-neutral-300">
+                <div className="rounded-2xl border border-neutral-800 bg-neutral-900/80 p-5 text-base shadow-md sm:bg-neutral-950/70 sm:p-4 sm:text-sm">
+                  <h3 className="mb-2 text-sm font-semibold text-neutral-300 sm:text-xs">
                     최종 실현 손익
                   </h3>
-                  <p className={`text-2xl font-semibold ${pnlColorClass}`}>
+                  <p className={`text-3xl font-black sm:text-2xl ${pnlColorClass}`}>
                     {realizedPnL === 0
                       ? "0"
                       : realizedPnL > 0
@@ -505,7 +505,7 @@ export default function Home() {
                       원
                     </span>
                   </p>
-                  <div className="mt-3 space-y-1 text-[11px] text-neutral-400">
+                  <div className="mt-3 space-y-1 text-xs text-neutral-400 sm:text-[11px]">
                     <div className="flex justify-between">
                       <span>총 매수 금액</span>
                       <span>{formatNumber(buyTotal)} 원</span>
@@ -517,18 +517,18 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-neutral-800 bg-neutral-950/70 p-4 text-sm shadow-sm">
-                  <h3 className="mb-2 text-xs font-semibold text-neutral-300">
+                <div className="rounded-2xl border border-neutral-800 bg-neutral-900/80 p-5 text-base shadow-md sm:bg-neutral-950/70 sm:p-4 sm:text-sm">
+                  <h3 className="mb-2 text-sm font-semibold text-neutral-300 sm:text-xs">
                     수익률
                   </h3>
-                  <p className={`text-2xl font-semibold ${pnlColorClass}`}>
+                  <p className={`text-3xl font-black sm:text-2xl ${pnlColorClass}`}>
                     {Number.isNaN(returnRate)
                       ? "-"
                       : returnRate > 0
                       ? `+${returnRate.toFixed(2)}%`
                       : `${returnRate.toFixed(2)}%`}
                   </p>
-                  <p className="mt-3 text-[11px] text-neutral-500">
+                  <p className="mt-3 text-xs text-neutral-500 sm:text-[11px]">
                     (최종 실현 손익 ÷ 총 매수 금액) × 100
                   </p>
                 </div>
@@ -537,27 +537,27 @@ export default function Home() {
           ) : (
             <>
               {/* 목표가 계산기 */}
-              <section className="rounded-2xl border border-neutral-800 bg-neutral-950/70 p-5 shadow-sm">
-                <h2 className="mb-4 text-sm font-semibold text-neutral-200">
+              <section className="rounded-2xl border border-neutral-800 bg-neutral-950/70 p-6 shadow-sm sm:p-5">
+                <h2 className="mb-5 text-base font-semibold text-neutral-200 sm:text-sm">
                   목표가 계산기
                 </h2>
 
-                <div className="grid gap-6 md:grid-cols-[3fr,2fr]">
+                <div className="grid gap-7 md:grid-cols-[3fr,2fr]">
                   {/* 매수 정보 재사용 */}
-                  <div className="rounded-xl border border-neutral-800/80 bg-neutral-900/60 p-4">
+                  <div className="rounded-xl border border-neutral-800/80 bg-neutral-900/60 p-5 sm:p-4">
                     <div className="mb-2 flex items-center justify-between">
-                      <h3 className="text-xs font-semibold text-neutral-200">
+                      <h3 className="text-sm font-semibold text-neutral-200 sm:text-xs">
                         분할 매수 정보
                       </h3>
                       <button
                         type="button"
                         onClick={() => addRow("buy")}
-                        className="text-[11px] font-medium text-neutral-300 hover:text-white"
+                        className="text-xs font-medium text-neutral-300 hover:text-white sm:text-[11px]"
                       >
                         + 행 추가
                       </button>
                     </div>
-                    <div className="space-y-2">
+                    <div className="space-y-3">
                       {buyRows.map((row, idx) => {
                         const price = parseNumber(row.price);
                         const qty = parseNumber(row.qty);
@@ -565,15 +565,15 @@ export default function Home() {
                         return (
                           <div
                             key={`buy-target-${idx}`}
-                            className="flex items-end gap-2 rounded-lg bg-neutral-950/40 p-2"
+                            className="flex items-end gap-2.5 rounded-lg bg-neutral-950/40 p-3 sm:p-2"
                           >
                             <div className="flex-1">
-                              <label className="mb-1 block text-[11px] text-neutral-400">
+                              <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
                                 매수 단가
                               </label>
                               <input
                                 inputMode="decimal"
-                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-2 py-1.5 text-sm text-neutral-50 outline-none ring-0 transition focus:border-neutral-500"
+                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
                                 placeholder="0"
                                 value={row.price}
                                 onChange={(e) =>
@@ -587,12 +587,12 @@ export default function Home() {
                               />
                             </div>
                             <div className="flex-1">
-                              <label className="mb-1 block text-[11px] text-neutral-400">
+                              <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
                                 수량
                               </label>
                               <input
                                 inputMode="decimal"
-                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-2 py-1.5 text-sm text-neutral-50 outline-none ring-0 transition focus:border-neutral-500"
+                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
                                 placeholder="0"
                                 value={row.qty}
                                 onChange={(e) =>
@@ -605,13 +605,13 @@ export default function Home() {
                                 }
                               />
                             </div>
-                            <div className="w-24 text-right text-[11px] text-neutral-500">
+                            <div className="w-24 text-right text-xs text-neutral-500 sm:text-[11px]">
                               {sum > 0 ? formatNumber(sum) : ""}
                             </div>
                             <button
                               type="button"
                               onClick={() => removeRow("buy", idx)}
-                              className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded-full border border-neutral-800 text-xs text-neutral-400 hover:border-neutral-600 hover:text-neutral-100"
+                              className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 text-sm text-neutral-400 hover:border-neutral-600 hover:text-neutral-100 sm:h-7 sm:w-7 sm:text-xs"
                             >
                               ×
                             </button>
@@ -619,7 +619,7 @@ export default function Home() {
                         );
                       })}
                     </div>
-                    <div className="mt-3 space-y-1 text-[11px] text-neutral-400">
+                    <div className="mt-4 space-y-1 text-xs text-neutral-400 sm:text-[11px]">
                       <div className="flex justify-between">
                         <span>총 매수 금액</span>
                         <span className="font-medium text-neutral-100">
@@ -643,7 +643,7 @@ export default function Home() {
                   </div>
 
                   {/* 목표 수익률 & 결과 */}
-                  <div className="flex flex-col justify-between rounded-xl border border-neutral-800/80 bg-neutral-900/60 p-4">
+                  <div className="flex flex-col justify-between rounded-xl border border-neutral-800/80 bg-neutral-900/60 p-5 sm:p-4">
                     <div>
                       <label className="mb-1 block text-xs font-semibold text-neutral-200">
                         목표 수익률 (%)
@@ -651,17 +651,17 @@ export default function Home() {
                       <div className="flex items-center gap-2">
                         <input
                           inputMode="decimal"
-                          className="w-full rounded-md border border-neutral-800 bg-neutral-950 px-3 py-2 text-sm text-neutral-50 outline-none ring-0 transition focus:border-neutral-500"
+                          className="w-full rounded-md border border-neutral-800 bg-neutral-950 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:py-2 sm:text-sm"
                           placeholder="예: 10"
                           value={targetReturn}
                           onChange={(e) =>
                             setTargetReturn(formatInput(e.target.value))
                           }
                         />
-                        <span className="text-xs text-neutral-400">%</span>
+                        <span className="text-sm text-neutral-400 sm:text-xs">%</span>
                       </div>
 
-                      <div className="mt-4 space-y-1 text-[11px] text-neutral-400">
+                      <div className="mt-4 space-y-1 text-xs text-neutral-400 sm:text-[11px]">
                         <div className="flex justify-between">
                           <span>목표 순수익 달성에 필요한 금액</span>
                           <span className="font-medium text-neutral-100">
@@ -703,14 +703,14 @@ export default function Home() {
                       </div>
                     </div>
 
-                    <div className="mt-6 rounded-lg bg-neutral-950/70 p-4 text-xs text-neutral-200">
+                    <div className="mt-6 rounded-lg bg-neutral-950/70 p-4 text-sm text-neutral-200 sm:text-xs">
                       {buyQty <= 0 || requiredSellTotal <= 0 || !Number.isFinite(requiredPricePerShare) ? (
                         <p className="text-neutral-400">
                           매수 정보와 목표 수익률을 입력하면 필요한 목표가를 계산해 드립니다.
                         </p>
                       ) : (
                         <>
-                          <p className="mb-1 text-[11px] text-neutral-400">
+                          <p className="mb-1 text-xs text-neutral-400 sm:text-[11px]">
                             필요 매도 단가 (Target Sell Price)
                           </p>
                           <p className="text-3xl font-bold tracking-tight text-red-500 sm:text-4xl">
@@ -719,19 +719,19 @@ export default function Home() {
                               원
                             </span>
                           </p>
-                          <p className="mt-3 text-[11px] leading-relaxed text-neutral-300">
+                          <p className="mt-3 text-xs leading-relaxed text-neutral-300 sm:text-[11px]">
                             목표 수익률{" "}
                             <span className="font-semibold">
                               {targetRateNumber.toFixed(2)}%
                             </span>
                             를 달성하려면 위 가격에 매도해야 합니다.
                           </p>
-                          <p className="mt-2 text-[11px] text-neutral-500">
+                          <p className="mt-2 text-xs text-neutral-500 sm:text-[11px]">
                             호가 단위{" "}
                             {formatNumber(targetTickSize, 0)}
                             원이 적용되었습니다.
                           </p>
-                          <p className="mt-1 text-[11px] text-neutral-500">
+                          <p className="mt-1 text-xs text-neutral-500 sm:text-[11px]">
                             (매도 금액에서 총{" "}
                             {totalSellCostPct.toFixed(3)
                               .replace(/0+$/, "")
@@ -749,7 +749,7 @@ export default function Home() {
           )}
         </main>
 
-        <footer className="mt-6 border-t border-neutral-900 pt-3 text-[11px] text-neutral-500">
+        <footer className="mt-7 border-t border-neutral-900 pt-4 text-xs text-neutral-500 sm:text-[11px]">
           모든 계산은{" "}
           <span className="font-medium">
             매수 수수료{" "}
