@@ -278,56 +278,60 @@ export default function Home() {
                         return (
                           <div
                             key={`buy-${idx}`}
-                            className="flex items-end gap-2.5 rounded-lg bg-neutral-950/40 p-3 sm:p-2"
+                            className="rounded-lg bg-neutral-950/40 p-3 sm:flex sm:items-end sm:gap-2.5 sm:p-2"
                           >
-                            <div className="flex-1">
-                              <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
-                                매수 단가
-                              </label>
-                              <input
-                                inputMode="decimal"
-                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
-                                placeholder="0"
-                                value={row.price}
-                                onChange={(e) =>
-                                  handleRowChange(
-                                    "buy",
-                                    idx,
-                                    "price",
-                                    e.target.value
-                                  )
-                                }
-                              />
+                            <div className="mb-2 flex gap-2 sm:mb-0 sm:flex-1">
+                              <div className="flex-1">
+                                <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
+                                  매수 단가
+                                </label>
+                                <input
+                                  inputMode="decimal"
+                                  className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
+                                  placeholder="0"
+                                  value={row.price}
+                                  onChange={(e) =>
+                                    handleRowChange(
+                                      "buy",
+                                      idx,
+                                      "price",
+                                      e.target.value
+                                    )
+                                  }
+                                />
+                              </div>
+                              <div className="flex-1">
+                                <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
+                                  수량
+                                </label>
+                                <input
+                                  inputMode="decimal"
+                                  className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
+                                  placeholder="0"
+                                  value={row.qty}
+                                  onChange={(e) =>
+                                    handleRowChange(
+                                      "buy",
+                                      idx,
+                                      "qty",
+                                      e.target.value
+                                    )
+                                  }
+                                />
+                              </div>
                             </div>
-                            <div className="flex-1">
-                              <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
-                                수량
-                              </label>
-                              <input
-                                inputMode="decimal"
-                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
-                                placeholder="0"
-                                value={row.qty}
-                                onChange={(e) =>
-                                  handleRowChange(
-                                    "buy",
-                                    idx,
-                                    "qty",
-                                    e.target.value
-                                  )
-                                }
-                              />
+                            <div className="flex items-center justify-between gap-2 sm:ml-2 sm:w-32 sm:flex-col sm:items-end sm:justify-end">
+                              <div className="text-xs text-neutral-500 sm:text-[11px]">
+                                {sum > 0 ? formatNumber(sum) : ""}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => removeRow("buy", idx)}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 text-sm text-neutral-400 hover:border-neutral-600 hover:text-neutral-100 sm:h-7 sm:w-7 sm:text-xs"
+                              >
+                                ×
+                              </button>
                             </div>
-                            <div className="w-24 text-right text-xs text-neutral-500 sm:text-[11px]">
-                              {sum > 0 ? formatNumber(sum) : ""}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => removeRow("buy", idx)}
-                              className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 text-sm text-neutral-400 hover:border-neutral-600 hover:text-neutral-100 sm:h-7 sm:w-7 sm:text-xs"
-                            >
-                              ×
-                            </button>
                           </div>
                         );
                       })}
@@ -370,56 +374,60 @@ export default function Home() {
                         return (
                           <div
                             key={`sell-${idx}`}
-                            className="flex items-end gap-2.5 rounded-lg bg-neutral-950/40 p-3 sm:p-2"
+                            className="rounded-lg bg-neutral-950/40 p-3 sm:flex sm:items-end sm:gap-2.5 sm:p-2"
                           >
-                            <div className="flex-1">
-                              <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
-                                매도 단가
-                              </label>
-                              <input
-                                inputMode="decimal"
-                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
-                                placeholder="0"
-                                value={row.price}
-                                onChange={(e) =>
-                                  handleRowChange(
-                                    "sell",
-                                    idx,
-                                    "price",
-                                    e.target.value
-                                  )
-                                }
-                              />
+                            <div className="mb-2 flex gap-2 sm:mb-0 sm:flex-1">
+                              <div className="flex-1">
+                                <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
+                                  매도 단가
+                                </label>
+                                <input
+                                  inputMode="decimal"
+                                  className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
+                                  placeholder="0"
+                                  value={row.price}
+                                  onChange={(e) =>
+                                    handleRowChange(
+                                      "sell",
+                                      idx,
+                                      "price",
+                                      e.target.value
+                                    )
+                                  }
+                                />
+                              </div>
+                              <div className="flex-1">
+                                <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
+                                  수량
+                                </label>
+                                <input
+                                  inputMode="decimal"
+                                  className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
+                                  placeholder="0"
+                                  value={row.qty}
+                                  onChange={(e) =>
+                                    handleRowChange(
+                                      "sell",
+                                      idx,
+                                      "qty",
+                                      e.target.value
+                                    )
+                                  }
+                                />
+                              </div>
                             </div>
-                            <div className="flex-1">
-                              <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
-                                수량
-                              </label>
-                              <input
-                                inputMode="decimal"
-                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
-                                placeholder="0"
-                                value={row.qty}
-                                onChange={(e) =>
-                                  handleRowChange(
-                                    "sell",
-                                    idx,
-                                    "qty",
-                                    e.target.value
-                                  )
-                                }
-                              />
+                            <div className="flex items-center justify-between gap-2 sm:ml-2 sm:w-32 sm:flex-col sm:items-end sm:justify-end">
+                              <div className="text-xs text-neutral-500 sm:text-[11px]">
+                                {sum > 0 ? formatNumber(sum) : ""}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => removeRow("sell", idx)}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 text-sm text-neutral-400 hover:border-neutral-600 hover:text-neutral-100 sm:h-7 sm:w-7 sm:text-xs"
+                              >
+                                ×
+                              </button>
                             </div>
-                            <div className="w-24 text-right text-xs text-neutral-500 sm:text-[11px]">
-                              {sum > 0 ? formatNumber(sum) : ""}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => removeRow("sell", idx)}
-                              className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 text-sm text-neutral-400 hover:border-neutral-600 hover:text-neutral-100 sm:h-7 sm:w-7 sm:text-xs"
-                            >
-                              ×
-                            </button>
                           </div>
                         );
                       })}
@@ -565,56 +573,60 @@ export default function Home() {
                         return (
                           <div
                             key={`buy-target-${idx}`}
-                            className="flex items-end gap-2.5 rounded-lg bg-neutral-950/40 p-3 sm:p-2"
+                            className="rounded-lg bg-neutral-950/40 p-3 sm:flex sm:items-end sm:gap-2.5 sm:p-2"
                           >
-                            <div className="flex-1">
-                              <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
-                                매수 단가
-                              </label>
-                              <input
-                                inputMode="decimal"
-                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
-                                placeholder="0"
-                                value={row.price}
-                                onChange={(e) =>
-                                  handleRowChange(
-                                    "buy",
-                                    idx,
-                                    "price",
-                                    e.target.value
-                                  )
-                                }
-                              />
+                            <div className="mb-2 flex gap-2 sm:mb-0 sm:flex-1">
+                              <div className="flex-1">
+                                <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
+                                  매수 단가
+                                </label>
+                                <input
+                                  inputMode="decimal"
+                                  className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
+                                  placeholder="0"
+                                  value={row.price}
+                                  onChange={(e) =>
+                                    handleRowChange(
+                                      "buy",
+                                      idx,
+                                      "price",
+                                      e.target.value
+                                    )
+                                  }
+                                />
+                              </div>
+                              <div className="flex-1">
+                                <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
+                                  수량
+                                </label>
+                                <input
+                                  inputMode="decimal"
+                                  className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
+                                  placeholder="0"
+                                  value={row.qty}
+                                  onChange={(e) =>
+                                    handleRowChange(
+                                      "buy",
+                                      idx,
+                                      "qty",
+                                      e.target.value
+                                    )
+                                  }
+                                />
+                              </div>
                             </div>
-                            <div className="flex-1">
-                              <label className="mb-1 block text-xs text-neutral-400 sm:text-[11px]">
-                                수량
-                              </label>
-                              <input
-                                inputMode="decimal"
-                                className="w-full rounded-md border border-neutral-800 bg-neutral-900 px-3 py-2.5 text-base text-neutral-50 outline-none ring-0 transition focus:border-neutral-500 sm:px-2 sm:py-1.5 sm:text-sm"
-                                placeholder="0"
-                                value={row.qty}
-                                onChange={(e) =>
-                                  handleRowChange(
-                                    "buy",
-                                    idx,
-                                    "qty",
-                                    e.target.value
-                                  )
-                                }
-                              />
+                            <div className="flex items-center justify-between gap-2 sm:ml-2 sm:w-32 sm:flex-col sm:items-end sm:justify-end">
+                              <div className="text-xs text-neutral-500 sm:text-[11px]">
+                                {sum > 0 ? formatNumber(sum) : ""}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => removeRow("buy", idx)}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 text-sm text-neutral-400 hover:border-neutral-600 hover:text-neutral-100 sm:h-7 sm:w-7 sm:text-xs"
+                              >
+                                ×
+                              </button>
                             </div>
-                            <div className="w-24 text-right text-xs text-neutral-500 sm:text-[11px]">
-                              {sum > 0 ? formatNumber(sum) : ""}
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => removeRow("buy", idx)}
-                              className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 text-sm text-neutral-400 hover:border-neutral-600 hover:text-neutral-100 sm:h-7 sm:w-7 sm:text-xs"
-                            >
-                              ×
-                            </button>
                           </div>
                         );
                       })}
